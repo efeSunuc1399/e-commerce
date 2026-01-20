@@ -1,0 +1,9 @@
+# .htaccess should always be at where your front controller is (Where the document root is) not where the actual root is
+
+ReWriteEngine On
+
+RewriteCond %{REQUEST_FILENAME} !-f 
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-l 
+
+RewriteRule ^ index.php [L]
